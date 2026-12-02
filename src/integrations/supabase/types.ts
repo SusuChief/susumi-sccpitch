@@ -24,6 +24,7 @@ export type Database = {
           is_used: boolean
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_email?: string | null
           assigned_name?: string | null
@@ -51,6 +52,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
@@ -72,6 +74,7 @@ export type Database = {
           id: string
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           clicked_at?: string | null
           cta_label: string
@@ -106,6 +109,7 @@ export type Database = {
           status: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string | null
@@ -154,6 +158,7 @@ export type Database = {
           referral: string | null
           signatory_role: string | null
         }
+        ComputedFields: never
         Insert: {
           access_code?: string | null
           acknowledgements?: Json | null
@@ -216,6 +221,7 @@ export type Database = {
           timing: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           aum?: string | null
           cheque_size?: string | null
@@ -253,6 +259,7 @@ export type Database = {
           role: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string | null
@@ -279,6 +286,7 @@ export type Database = {
           session_id: string | null
           viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           dwell_time_ms?: number | null
           id?: string
@@ -310,6 +318,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -334,6 +343,7 @@ export type Database = {
           total_dwell_time: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completion_rate?: number | null
           email: string
