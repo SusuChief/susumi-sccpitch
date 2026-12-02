@@ -14,6 +14,7 @@ import ProductsExport from "./pages/ProductsExport";
 import TokenomicsExport from "./pages/TokenomicsExport";
 import Financials from "./pages/Financials";
 import Privacy from "./pages/Privacy";
+import Admin from "./pages/Admin";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +27,7 @@ const App = () => (
         <Routes>
           <Route path="/auth" element={<Auth />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="/team-export" element={<TeamExport />} />
           <Route path="/products-export" element={<ProductsExport />} />
           <Route path="/tokenomics-export" element={<TokenomicsExport />} />
