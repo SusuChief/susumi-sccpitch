@@ -3,12 +3,13 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Linkedin } from "lucide-react";
 import samIgweImg from "@/assets/team/sam-igwe.jpg";
+import matthewCollinsAsset from "@/assets/team/matthew-collins.jpg.asset.json";
 
 const team = [
   { name: "Samuel Igwe", role: "Founder and Chief Executive Officer", image: samIgweImg, linkedin: "https://www.linkedin.com/in/samigwe-susumi/" },
   { name: "Chenyu Wang", role: "Chief Technology Officer", image: null, linkedin: "" },
   { name: "Cheng Gong", role: "Platform Engineer", image: null, linkedin: "" },
-  { name: "Matthew Collins", role: "Non-Executive Chairman (Astell Solutions Ltd)", image: null, linkedin: "" },
+  { name: "Matthew Collins", role: "Non-Executive Chairman (Astell Solutions Ltd)", image: matthewCollinsAsset.url, linkedin: "" },
 ];
 
 interface TeamProps {
