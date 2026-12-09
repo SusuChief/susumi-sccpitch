@@ -27,7 +27,7 @@ export const Hero = ({ onCTAClick }: HeroProps) => {
             <span className="gradient-text">the Susumi Platform</span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-            Blockchain-powered decentralised crowdfunding, revolutionising access to capital. Launching worldwide on NEAR Protocol, starting with Africa's fast-growing crypto markets, from a supervised Swiss operating company.
+            Blockchain-powered decentralised crowdfunding, revolutionising access to capital.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
