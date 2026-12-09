@@ -1,93 +1,39 @@
-import { useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useSectionView } from "@/hooks/use-section-view";
 
 const risks = [
-  { title: "Smart Contract & Cybersecurity", likelihood: "Medium", mitigation: "Independent audit before mainnet, funded by this round; ongoing monitoring; fund isolation architecture; non-custodial design." },
-  { title: "Regulatory", likelihood: "Low", mitigation: "Already licensed by SEC Nigeria; formal legal opinion on SUSU+; active in CfAN policy work as digital asset rules are finalised." },
-  { title: "Adoption", likelihood: "Low", mitigation: "Existing community of about 18,000; targeted digital and community campaigns; partnerships with existing communities." },
-  { title: "Liquidity & Token Value", likelihood: "Medium", mitigation: "SUSU+ minted only against real donations; oracle pricing in the contracts; Validator Panel links token value to platform activity." },
-  { title: "FX Exposure", likelihood: "Low", mitigation: "Funds settle in stablecoins (USDT, USDC, cNGN)." },
-  { title: "Execution", likelihood: "Low", mitigation: "Narrow launch scope, one fund type first; spending released against milestones; local licence partners for each new market." }
+  ["Adoption slower than plan (Base: break-even Month 20, ~US$1.3m needed)", "High", "Testnet proof first; two tranches; marketing can be cut"],
+  ["SUSU+ price falls as rewards are sold", "High", "100-day vesting, discounted reference price, staged liquidity"],
+  ["Token classed as a security in key markets", "Medium", "Legal opinion before launch; Swiss supervised entity"],
+  ["Smart-contract exploit", "Medium", "Independent audits; staged limits at launch"],
+  ["Team leaves (paid mainly in tokens)", "Medium", "Vesting, leaver terms, cash pay rises after break-even"],
+  ["Swiss purchase or SRO approval fails", "Medium", "Staged payments; Tranche 2 tied to approval; new-company fallback"],
 ];
 
-interface RisksProps {
-  onView: () => void;
-}
-
-export const Risks = ({ onView }: RisksProps) => {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          onView();
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [onView]);
-
+export const Risks = ({ onView }: { onView: () => void }) => {
+  const sectionRef = useSectionView(onView);
   return (
-    <section 
-      ref={sectionRef}
-      id="risks" 
-      className="section-anchor py-20 px-4 bg-secondary/30"
-    >
-      <div className="container mx-auto max-w-4xl">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          Risks & <span className="gradient-text">Mitigation</span>
+    <section ref={sectionRef} id="risks" className="section-anchor py-20 px-4 bg-secondary/30">
+      <div className="container mx-auto max-w-5xl">
+        <p className="text-center text-sm tracking-widest text-primary uppercase mb-2">Key risks</p>
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">
+          What could go wrong, and <span className="gradient-text">how the round guards against it</span>
         </h2>
-        <p className="text-center text-muted-foreground mb-12">
-          The main risks, as management assesses them, and how we manage each.
-        </p>
-
-        <div className="space-y-4">
-          {risks.map((risk, index) => (
-            <Card 
-              key={index}
-              className="bg-card overflow-hidden"
-            >
-              <button
-                className="w-full p-6 text-left flex items-center justify-between hover:bg-secondary/50 transition-colors"
-                onClick={() => setExpandedIndex(expandedIndex === index ? null : index)}
-              >
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold mb-1">{risk.title}</h3>
-                  <span className={`text-xs px-2 py-1 rounded ${
-                    risk.likelihood === 'Low' 
-                      ? 'bg-primary/20 text-primary' 
-                      : 'bg-gold/20 text-gold'
-                  }`}>
-                    {risk.likelihood} Likelihood
-                  </span>
-                </div>
-                {expandedIndex === index ? (
-                  <ChevronUp className="h-5 w-5 text-muted-foreground" />
-                ) : (
-                  <ChevronDown className="h-5 w-5 text-muted-foreground" />
-                )}
-              </button>
-              
-              {expandedIndex === index && (
-                <div className="px-6 pb-6 pt-2 border-t border-border">
-                  <p className="text-sm font-semibold text-primary mb-2">How we manage it:</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {risk.mitigation}
-                  </p>
-                </div>
-              )}
-            </Card>
-          ))}
-        </div>
+        <Card className="bg-card overflow-x-auto">
+          <Table>
+            <TableHeader><TableRow><TableHead>Risk</TableHead><TableHead>Level</TableHead><TableHead>Mitigation</TableHead></TableRow></TableHeader>
+            <TableBody>
+              {risks.map((r) => (
+                <TableRow key={r[0]}>
+                  <TableCell>{r[0]}</TableCell>
+                  <TableCell className={r[1] === "High" ? "text-destructive font-semibold" : "text-primary"}>{r[1]}</TableCell>
+                  <TableCell className="text-muted-foreground">{r[2]}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Card>
       </div>
     </section>
   );

@@ -136,8 +136,8 @@ const MeetingRequest = () => {
                   <SelectValue placeholder="Select cheque size" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="£50K–£200K">£50K–£200K</SelectItem>
-                  <SelectItem value="£200K+">£200K+</SelectItem>
+                  <SelectItem value="US$50K–US$200K">US$50K–US$200K</SelectItem>
+                  <SelectItem value="US$200K+">US$200K+</SelectItem>
                 </SelectContent>
               </Select>
             </div>

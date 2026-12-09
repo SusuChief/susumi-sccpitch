@@ -3,7 +3,6 @@ import { hasCurrentAttestation } from "@/lib/attestation-rules";
 import { supabase } from "@/integrations/supabase/client";
 import { Hero } from "@/components/sections/Hero";
 import { MarketMetrics } from "@/components/sections/MarketMetrics";
-import { GlobalComparison } from "@/components/sections/GlobalComparison";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { DeepDiveAnalysis } from "@/components/sections/DeepDiveAnalysis";
 import { Products } from "@/components/sections/Products";
@@ -122,18 +121,17 @@ const Home = () => {
         <>
           <ReadingNotes onView={() => handleSectionView("reading-notes")} />
           <MarketMetrics onView={() => handleSectionView("market")} />
-          <GlobalComparison onView={() => handleSectionView("global-comparison")} />
           <HowItWorks onView={() => handleSectionView("how-it-works")} />
           <DeepDiveAnalysis onView={() => handleSectionView("deep-dive")} />
           <Products onView={() => handleSectionView("products")} />
-          <Tokenomics onView={() => handleSectionView("tokenomics")} />
-          <WhereWeAre onView={() => handleSectionView("where-we-are")} />
-          <Investment onView={() => handleSectionView("investment")} onCTAClick={handleCTAClick} />
-          <Structure onView={() => handleSectionView("structure")} />
-          <Growth onView={() => handleSectionView("growth")} />
-          <Valuation onView={() => handleSectionView("valuation")} />
           <Competitive onView={() => handleSectionView("competitive")} />
+          <WhereWeAre onView={() => handleSectionView("go-to-market")} />
+          <Tokenomics onView={() => handleSectionView("tokenomics")} />
+          <Structure onView={() => handleSectionView("structure")} />
           <RevenueAnalysis onView={() => handleSectionView("revenue-analysis")} />
+          <Growth onView={() => handleSectionView("growth")} />
+          <Investment onView={() => handleSectionView("investment")} onCTAClick={handleCTAClick} />
+          <Valuation onView={() => handleSectionView("valuation")} />
           <Roadmap onView={() => handleSectionView("roadmap")} />
           <Team onView={() => handleSectionView("team")} />
           <Risks onView={() => handleSectionView("risks")} />

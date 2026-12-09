@@ -1,31 +1,23 @@
-import { useEffect, useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { FileText, LineChart, Timer, Scale } from "lucide-react";
+import { useSectionView } from "@/hooks/use-section-view";
 
 const notes = [
-  { icon: FileText, title: "The offer", text: "Shares are issued by Susumi Technologies Ltd, a UK company registered at 71-75 Shelton Street, Covent Garden, London WC2H 9JQ. The company owns the Susumi IP and is franchisor to local licence holders. This round is equity only: no SUSU+ tokens are offered." },
-  { icon: LineChart, title: "Forecasts", text: "The growth scenarios and the financial forecast are separate management models with different assumptions. Both are measured from commercial launch. They are not audited, independently verified, or combined into one forecast." },
-  { icon: Timer, title: "Break-even and runway", text: "Month 4 post-launch break-even is a management assumption; the growth model shows Month 9. Annual totals do not establish monthly cash break-even. Runway is stated at the planned monthly burn." },
+  { icon: FileText, title: "The offer", text: "Shares are issued by Susumi Technologies Ltd (STL), a UK company registered at 71-75 Shelton Street, Covent Garden, London WC2H 9JQ. STL owns the Susumi IP and the Swiss operating company. No tokens are part of the equity terms." },
+  { icon: LineChart, title: "Forecasts", text: "Figures come from the Bullish V2 financial model (December 2026), the pitch case. They are management estimates in US dollars, not audited and not guaranteed. Conservative and Optimistic cases are shown alongside." },
+  { icon: Timer, title: "Break-even and runway", text: "The pitch case reaches monthly break-even in Month 11, with Month 1 being receipt of Tranche 1. The Base case breaks even in Month 20 and would need about US$1.3m." },
   { icon: Scale, title: "Your own advice", text: "Investors should take their own legal, tax and financial advice, including on the rules that apply where they live." },
 ];
 
 export const ReadingNotes = ({ onView }: { onView: () => void }) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) onView(); }, { threshold: 0.5 });
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, [onView]);
-
+  const sectionRef = useSectionView(onView);
   return (
     <section ref={sectionRef} id="reading-notes" className="section-anchor py-20 px-4">
       <div className="container mx-auto max-w-5xl">
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
           Investor <span className="gradient-text">Reading Notes</span>
         </h2>
-        <p className="text-center text-muted-foreground mb-12">
-          Please read these notes before the figures that follow.
-        </p>
+        <p className="text-center text-muted-foreground mb-12">Please read these notes before the figures that follow.</p>
         <div className="grid md:grid-cols-2 gap-6">
           {notes.map((n) => (
             <Card key={n.title} className="p-6 bg-card">

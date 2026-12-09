@@ -1,89 +1,54 @@
-import { useEffect, useRef } from "react";
 import { Card } from "@/components/ui/card";
-import susuFundImg from "@/assets/susu-fund.png";
-import susuTokensImg from "@/assets/susu-tokens.png";
-import susuNftsImg from "@/assets/susu-nfts.png";
-import validatorPanelImg from "@/assets/validator-panel.png";
+import { useSectionView } from "@/hooks/use-section-view";
 
-const products = [
-  {
-    image: susuFundImg,
-    title: "Susu Funds",
-    description: "Anyone can raise money quickly, without collateral or a credit check. Individuals, enterprises and communities can all take part, and every participant benefits."
-  },
-  {
-    image: susuTokensImg,
-    title: "SUSU+ Token",
-    description: "A NEAR Protocol token (NEP-141) with a 100 billion maximum supply: under 1% circulating, 4% time-locked, 95% unminted. New tokens are minted only when a fund matures."
-  },
-  {
-    image: susuNftsImg,
-    title: "Susumi NFTs",
-    description: "NFT series that represent roles and ownership in the ecosystem. They support peer regulation and platform growth, and can be traded on secondary markets."
-  },
-  {
-    image: validatorPanelImg,
-    title: "Validator Panel",
-    description: "A vault for time-locked SUSU+. 40% of platform fee revenue is distributed to locked tokens every 30 days, rewarding Validators who review funds."
-  }
+const split = [
+  { label: "Validator Panel", pct: 40, cls: "bg-primary" },
+  { label: "Operations (STL)", pct: 27.5, cls: "bg-accent" },
+  { label: "NFT royalty", pct: 22, cls: "bg-primary/60" },
+  { label: "Reserve", pct: 10, cls: "bg-accent/60" },
+  { label: "Gas", pct: 0.5, cls: "bg-muted-foreground" },
 ];
 
-interface ProductsProps {
-  onView: () => void;
-}
-
-export const Products = ({ onView }: ProductsProps) => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          onView();
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [onView]);
-
+export const Products = ({ onView }: { onView: () => void }) => {
+  const sectionRef = useSectionView(onView);
   return (
-    <section 
-      ref={sectionRef}
-      id="products" 
-      className="section-anchor py-20 px-4"
-    >
-      <div className="container mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          Key <span className="gradient-text">Products</span>
+    <section ref={sectionRef} id="products" className="section-anchor py-20 px-4">
+      <div className="container mx-auto max-w-5xl">
+        <p className="text-center text-sm tracking-widest text-primary uppercase mb-2">Business model</p>
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">
+          STL keeps up to <span className="gradient-text">US$49 of every US$1,200 fund</span>
         </h2>
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Four connected products. The Basic Susu Fund is the first to launch; the others follow on the same contracts.
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {products.map((product, index) => (
-            <Card 
-              key={index}
-              className="p-8 bg-card hover-glow"
-            >
-              <img 
-                src={product.image} 
-                alt={product.title} 
-                className="w-24 h-24 object-contain mb-4 rounded-lg"
-              />
-              <h3 className="text-2xl font-semibold mb-3">{product.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {product.description}
-              </p>
+        <div className="grid md:grid-cols-3 gap-6 mb-10">
+          {[
+            ["8.3%", "Fee on each matured Basic Susu Fund, split on-chain"],
+            ["US$27–49", "STL's operations share per fund: 49.5% of the fee, or 27.5% where an NFT holds a royalty"],
+            ["~98%", "Gross margin: the contracts do the work; direct costs are storage, KYC and hosting"],
+          ].map(([v, t]) => (
+            <Card key={v} className="p-6 bg-card hover-glow">
+              <div className="text-4xl font-bold gradient-text mb-2">{v}</div>
+              <p className="text-sm text-muted-foreground">{t}</p>
             </Card>
           ))}
         </div>
+        <p className="text-muted-foreground text-center mb-8 max-w-3xl mx-auto">
+          Fee income is paid in stablecoin value whatever the SUSU+ price. Most money on the platform is savers' own: Year 1 sees US$6.7m of matured funds and US$283,000 of STL revenue.
+        </p>
+        <Card className="p-6 bg-card">
+          <h3 className="font-semibold mb-4">How the 8.3% fee is split</h3>
+          <div className="flex h-8 w-full rounded overflow-hidden">
+            {split.map((s) => (
+              <div key={s.label} className={s.cls} style={{ width: `${s.pct}%` }} title={`${s.label} ${s.pct}%`} />
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-4 mt-4 text-sm">
+            {split.map((s) => (
+              <div key={s.label} className="flex items-center gap-2">
+                <span className={`inline-block w-3 h-3 rounded-sm ${s.cls}`} />
+                {s.label} {s.pct}%
+              </div>
+            ))}
+          </div>
+        </Card>
       </div>
     </section>
   );

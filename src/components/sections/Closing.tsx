@@ -43,7 +43,7 @@ export const Closing = ({ onView, onCTAClick }: ClosingProps) => {
           </h2>
           
           <blockquote className="text-lg text-center italic text-muted-foreground mb-8 leading-relaxed">
-            "Launching a regulated decentralised crowdfunding platform in Nigeria makes Susumi a trusted player in a market ready for innovation, and Nigeria is only the beginning. This round funds our launch and our mission: to widen access to capital, strengthen communities and replicate the model for millions excluded from traditional finance."
+            "500 million people already save together. Susumi lets them do it without needing to know everyone in the circle. This US$650,000 round takes the platform through mainnet launch to monthly break-even, run from a supervised Swiss operating company."
           </blockquote>
 
 
@@ -113,7 +113,7 @@ export const Closing = ({ onView, onCTAClick }: ClosingProps) => {
               </a>
             </div>
             <div className="text-sm text-muted-foreground">
-              Sam Igwe, Founder and CEO • www.susumicapital.com • pitch.susumicapital.com
+              Samuel Igwe, Founder and CEO, Susumi Technologies Ltd • www.susumicapital.com • pitch.susumicapital.com
             </div>
           </div>
         </Card>

@@ -1,120 +1,56 @@
-import { useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
+import { ShieldAlert, Users, FileX } from "lucide-react";
+import { useSectionView } from "@/hooks/use-section-view";
 
-interface MetricCardProps {
-  value: string;
-  label: string;
-  description: string;
-}
+const problems = [
+  { icon: ShieldAlert, title: "Default", text: "A member who has collected the pot can stop paying, and an organiser can vanish with the money." },
+  { icon: Users, title: "Limited reach", text: "You can only start or join a circle with people you already know." },
+  { icon: FileX, title: "No record", text: "Paper and chat-group tracking leaves no history a lender or another group can rely on." },
+];
 
-const MetricCard = ({ value, label, description }: MetricCardProps) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+const market = [
+  { value: "500m", label: "Total addressable", text: "People saving in informal savings groups worldwide" },
+  { value: "17–34m", label: "Serviceable available", text: "Members with smartphones who use crypto (5–10%, assumption)" },
+  { value: "85–340k", label: "Obtainable by Year 3", text: "Active contributors: 0.5–1% of the available market (assumption)" },
+];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
+export const MarketMetrics = ({ onView }: { onView: () => void }) => {
+  const sectionRef = useSectionView(onView);
   return (
-    <Card 
-      ref={ref}
-      className={`p-6 bg-card hover-glow transition-all duration-500 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-      }`}
-    >
-      <div className="text-4xl md:text-5xl font-bold gradient-text mb-2">
-        {value}
-      </div>
-      <div className="text-lg font-semibold mb-2">{label}</div>
-      <div className="text-sm text-muted-foreground">{description}</div>
-    </Card>
-  );
-};
-
-interface MarketMetricsProps {
-  onView: () => void;
-}
-
-export const MarketMetrics = ({ onView }: MarketMetricsProps) => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          onView();
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [onView]);
-
-  return (
-    <section 
-      ref={sectionRef}
-      id="market" 
-      className="section-anchor py-20 px-4"
-    >
+    <section ref={sectionRef} id="market" className="section-anchor py-20 px-4">
       <div className="container mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          Market in <span className="gradient-text">Numbers</span>
+        <p className="text-center text-sm tracking-widest text-primary uppercase mb-2">The problem</p>
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">
+          500 million people save in circles that run on <span className="gradient-text">personal trust</span>
         </h2>
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Massive global opportunity at the intersection of crypto adoption and digital crowdfunding
-        </p>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <MetricCard
-            value="£152.97B+"
-            label="Sub-Saharan Africa Crypto Value"
-            description="On-chain value received, July 2024–June 2025 (Chainalysis 2025 report)"
-          />
-          <MetricCard
-            value="£68.72B+"
-            label="Nigerian Crypto Value"
-            description="Over £68.72B in on-chain value received, July 2024–June 2025 (Chainalysis 2025 report)"
-          />
-          <MetricCard
-            value="£1.60B"
-            label="Global Crowdfunding"
-            description="2024 market-size estimate; £4.13B forecast for 2030 (Grand View Research). Not total campaign funding."
-          />
-          <MetricCard
-            value="2B"
-            label="Underbanked Population"
-            description="People globally lacking institutional credit access"
-          />
-          <MetricCard
-            value="400M"
-            label="Cooperative Finance Users"
-            description="People practicing cooperative finance in Africa, LatAm, and Asia"
-          />
-          <MetricCard
-            value="47%"
-            label="Nigerian Crypto Adoption Rate"
-            description="Of Nigerians aged 18-64 have used cryptocurrency"
-          />
+        <div className="grid md:grid-cols-3 gap-6 mb-6">
+          {problems.map((p) => (
+            <Card key={p.title} className="p-6 bg-card hover-glow">
+              <p.icon className="h-8 w-8 text-primary mb-3" />
+              <h3 className="text-lg font-semibold mb-2">{p.title}</h3>
+              <p className="text-sm text-muted-foreground">{p.text}</p>
+            </Card>
+          ))}
         </div>
-        <p className="text-xs text-muted-foreground mt-8 text-center">Sources: <a className="text-primary underline" href="https://www.chainalysis.com/blog/subsaharan-africa-crypto-adoption-2025/" target="_blank" rel="noopener noreferrer">Chainalysis 2025</a> • <a className="text-primary underline" href="https://www.grandviewresearch.com/industry-analysis/crowdfunding-market" target="_blank" rel="noopener noreferrer">Grand View Research</a>. GBP at £0.7462 per US$1, 21 October 2026. Non-monetary audience figures remain management references.</p>
+        <p className="text-xs text-muted-foreground text-center mb-20">Source: World Economic Forum and CARE, 2026 – informal savings-group membership</p>
+
+        <p className="text-center text-sm tracking-widest text-primary uppercase mb-2">Market opportunity</p>
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">
+          The plan needs only a <span className="gradient-text">sliver of the market</span>
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {market.map((m) => (
+            <Card key={m.label} className="p-6 bg-card hover-glow">
+              <div className="text-4xl md:text-5xl font-bold gradient-text mb-2">{m.value}</div>
+              <div className="text-lg font-semibold mb-2">{m.label}</div>
+              <div className="text-sm text-muted-foreground">{m.text}</div>
+            </Card>
+          ))}
+        </div>
+        <p className="text-muted-foreground mt-8 text-center max-w-3xl mx-auto">
+          The Year 3 plan of about 62,000 registered users sits below the bottom of that range. Launch is global, to online communities in about 20 Sub-Saharan African countries, India, Vietnam, Bangladesh, Ukraine, Mexico and Venezuela.
+        </p>
+        <p className="text-xs text-muted-foreground mt-4 text-center">Source: World Economic Forum and CARE, 2026; available and obtainable shares are STL assumptions.</p>
       </div>
     </section>
   );
