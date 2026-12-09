@@ -17,10 +17,10 @@ export const HowItWorks = ({ onView }: { onView: () => void }) => {
       <div className="container mx-auto">
         <p className="text-center text-sm tracking-widest text-primary uppercase mb-2">The Susumi solution</p>
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          Donor rewards turn donors into the <span className="gradient-text">next fund creators</span>
+          How <span className="gradient-text font-goldman">Susumi</span> Works
         </h2>
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Contributions sit in the smart contract, not with Susumi, so a creator does not need to know the people who fill their fund.
+          Decentralised crowdfunding on NEAR Protocol: a give-to-receive model in which people who back a fund earn SUSU+ crypto rewards and the right to raise one themselves.
         </p>
         <div className="grid md:grid-cols-5 gap-4">
           {steps.map((s, i) => (

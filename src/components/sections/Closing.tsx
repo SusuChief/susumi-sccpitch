@@ -43,7 +43,7 @@ export const Closing = ({ onView, onCTAClick }: ClosingProps) => {
           </h2>
           
           <blockquote className="text-lg text-center italic text-muted-foreground mb-8 leading-relaxed">
-            "500 million people already save together. Susumi lets them do it without needing to know everyone in the circle. This US$650,000 round takes the platform through mainnet launch to monthly break-even, run from a supervised Swiss operating company."
+            "Susumi brings blockchain-powered decentralised crowdfunding to the millions excluded from traditional finance, starting in Africa and scaling worldwide. This US$650,000 round takes the platform through mainnet launch to monthly break-even, run from a supervised Swiss operating company."
           </blockquote>
 
 

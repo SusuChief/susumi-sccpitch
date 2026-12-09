@@ -4,13 +4,13 @@ import { useSectionView } from "@/hooks/use-section-view";
 
 const problems = [
   { icon: ShieldAlert, title: "Default", text: "A member who has collected the pot can stop paying, and an organiser can vanish with the money." },
-  { icon: Users, title: "Limited reach", text: "You can only start or join a circle with people you already know." },
+  { icon: Users, title: "Limited reach", text: "You can only raise money from people you already know." },
   { icon: FileX, title: "No record", text: "Paper and chat-group tracking leaves no history a lender or another group can rely on." },
 ];
 
 const market = [
-  { value: "500m", label: "Total addressable", text: "People saving in informal savings groups worldwide" },
-  { value: "17–34m", label: "Serviceable available", text: "Members with smartphones who use crypto (5–10%, assumption)" },
+  { value: "500m", label: "Total addressable", text: "People already pooling money in community funding groups worldwide" },
+  { value: "17–34m", label: "Serviceable available", text: "Smartphone users who already use crypto (5–10%, assumption)" },
   { value: "85–340k", label: "Obtainable by Year 3", text: "Active contributors: 0.5–1% of the available market (assumption)" },
 ];
 
@@ -21,7 +21,7 @@ export const MarketMetrics = ({ onView }: { onView: () => void }) => {
       <div className="container mx-auto">
         <p className="text-center text-sm tracking-widest text-primary uppercase mb-2">The problem</p>
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">
-          500 million people save in circles that run on <span className="gradient-text">personal trust</span>
+          Community fundraising still runs on <span className="gradient-text">personal trust</span>
         </h2>
         <div className="grid md:grid-cols-3 gap-6 mb-6">
           {problems.map((p) => (

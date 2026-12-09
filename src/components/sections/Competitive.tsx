@@ -4,7 +4,7 @@ import { useSectionView } from "@/hooks/use-section-view";
 
 const rows = [
   ["MoneyFellows (Egypt)", "Licensed savings-circle app", "8.5m+ users, ~US$60m raised, profitable", "Global and non-custodial"],
-  ["PiggyVest (Nigeria)", "Savings and investment app", "7m+ users, strong brand", "Rotating circles with rewards, not interest"],
+  ["PiggyVest (Nigeria)", "Savings and investment app", "7m+ users, strong brand", "Open crowdfunding with crypto rewards, not interest"],
   ["Ajo and esusu apps", "Digital group savings", "Local trust and agents", "Not tied to one country or one group"],
   ["Celo circles (Esusu, CeloSusu, Ronda)", "On-chain savings groups", "Crypto-native, low cost", "Token rewards recruit donors from the wider community"],
 ];

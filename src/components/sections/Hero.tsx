@@ -22,12 +22,12 @@ export const Hero = ({ onCTAClick }: HeroProps) => {
           <img src={susumiLogo} alt="Susumi" className="h-20 mx-auto mb-8" />
           <p className="text-sm tracking-widest text-primary uppercase">Susumi Technologies Ltd · Seed Round · December 2026</p>
           <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-            Savings circles that don't need
+            Funding the launch of
             <br />
-            <span className="gradient-text">you to know everyone</span>
+            <span className="gradient-text">the Susumi Platform</span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-            Smart-contract savings funds on NEAR, run from a supervised Swiss operating company.
+            Blockchain-powered decentralised crowdfunding, revolutionising access to capital. Launching worldwide on NEAR Protocol, starting with Africa's fast-growing crypto markets, from a supervised Swiss operating company.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
