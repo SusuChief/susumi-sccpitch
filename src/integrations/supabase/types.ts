@@ -377,6 +377,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_disposable_email: { Args: { p_email: string }; Returns: boolean }
       save_signed_attestation: {
         Args: { p_form: Json; p_ip: string }
         Returns: Json

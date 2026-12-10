@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Loader2, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
+import { isDisposableEmail } from "@/lib/disposable-email";
 
 interface AccessRequestModalProps {
   open: boolean;
@@ -27,6 +28,10 @@ export const AccessRequestModal = ({ open, onOpenChange }: AccessRequestModalPro
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) return;
+    if (isDisposableEmail(email)) {
+      toast.error("Please use your personal or work email — temporary email addresses aren't accepted.");
+      return;
+    }
 
     setLoading(true);
 

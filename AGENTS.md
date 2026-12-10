@@ -6,3 +6,4 @@
 - Admin access log lives at /admin, gated by Supabase Auth plus has_role admin; investors still use access codes only. Why: admin data needs real server-side checks.
 
 - Section visibility tracking uses `useSectionView` in src/hooks. Why: one IntersectionObserver pattern for all pitch sections.
+- Disposable-email blocking for access requests is enforced by `public.is_disposable_email` in the RLS insert policy; `src/lib/disposable-email.ts` mirrors the list for a friendly form message. Keep both lists in sync. Why: the form inserts directly, so the database is the real gate.
